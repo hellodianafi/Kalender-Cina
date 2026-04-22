@@ -1,0 +1,572 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Oswald:wght@700&family=Amiri:wght@400;700&family=Noto+Sans:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body-cal { display: block; }
+
+  .cal-wrap {
+    background: #e8e4dc;
+    padding: 24px 16px 32px;
+    min-height: 100vh;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .cal-title-bar {
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .nav-btn {
+    background: #1a6b3a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .nav-btn:hover { background: #145230; }
+
+  .nav-month-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a6b3a;
+    min-width: 140px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .page {
+    width: 340px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25), 0 1px 4px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: visible;
+  }
+
+  .spiral-bar {
+    background: #888;
+    height: 10px;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 20px;
+  }
+  .spiral-hole {
+    width: 14px; height: 14px;
+    background: #c5bfb5;
+    border-radius: 50%;
+    border: 2px solid #777;
+  }
+
+  .header-green {
+    background: #1a6b3a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 6px;
+  }
+
+  .header-month-id {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .header-month-en {
+    font-size: 10px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-year {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .header-chinese {
+    text-align: right;
+  }
+
+  .header-chinese-month {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .header-zodiac {
+    font-size: 9px;
+    opacity: 0.75;
+    letter-spacing: 0.5px;
+  }
+
+  .date-block {
+    text-align: center;
+    padding: 12px 0 8px;
+    border-bottom: 2px solid #1a6b3a;
+  }
+
+  .date-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: #1a6b3a;
+    line-height: 0.9;
+    display: block;
+  }
+
+  .day-bar {
+    background: #1a6b3a;
+    color: white;
+    text-align: center;
+    padding: 6px 0 4px;
+  }
+
+  .day-name-id {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .day-row-sub {
+    font-size: 9px;
+    opacity: 0.85;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1px;
+  }
+
+  .dot { font-size: 12px; opacity: 0.7; }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid #ccc;
+  }
+
+  .sub-col {
+    padding: 8px 4px 10px;
+    text-align: center;
+    border-right: 1px solid #ccc;
+  }
+  .sub-col:last-child { border-right: none; }
+
+  .sub-col-title {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1a6b3a;
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+
+  .sub-col-subtitle {
+    font-size: 7px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+
+  .sub-date {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a6b3a;
+    line-height: 1;
+  }
+
+  .sub-pasaran {
+    font-size: 9px;
+    color: #444;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+
+  .sub-imlek-note {
+    font-size: 7px;
+    color: #888;
+    margin-top: 1px;
+  }
+
+  .sub-arab-text {
+    font-family: 'Amiri', serif;
+    font-size: 13px;
+    color: #333;
+    margin-top: 3px;
+    direction: rtl;
+  }
+
+  .mini-cal-row {
+    background: #f5f5f0;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .mini-cal {
+    flex: 1;
+  }
+
+  .mini-cal-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 6px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 2px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .mini-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+  }
+
+  .mini-day {
+    font-size: 6px;
+    text-align: center;
+    padding: 1px 0;
+    color: #555;
+    line-height: 1.4;
+  }
+
+  .mini-day.today {
+    background: #1a6b3a;
+    color: white;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .mini-day.sunday { color: #cc2222; }
+  .mini-day.empty { color: transparent; }
+
+  .page-tear-edge {
+    background: white;
+    height: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-tear-edge::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #ddd 0px, #ddd 6px, white 6px, white 12px);
+    opacity: 0.5;
+  }
+
+  .special-badge {
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 2px;
+    margin-top: 2px;
+    display: inline-block;
+  }
+
+  .badge-red { background: #fde; color: #c00; font-weight: 700; }
+  .badge-green { background: #dfd; color: #070; font-weight: 700; }
+
+  select {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 13px;
+    padding: 4px 8px;
+    border: 0.5px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    color: #333;
+  }
+</style>
+
+<div class="cal-wrap">
+  <div class="cal-title-bar">Kalender Sobek Cina 2026 — Tahun Kuda Api</div>
+
+  <div class="nav-row">
+    <button class="nav-btn" onclick="prevDay()">◀ Kemarin</button>
+    <span class="nav-month-label" id="nav-label"></span>
+    <button class="nav-btn" onclick="nextDay()">Besok ▶</button>
+  </div>
+
+  <div class="page">
+    <div class="spiral-bar">
+      <div class="spiral-hole"></div><div class="spiral-hole"></div>
+      <div class="spiral-hole"></div><div class="spiral-hole"></div>
+      <div class="spiral-hole"></div><div class="spiral-hole"></div>
+      <div class="spiral-hole"></div><div class="spiral-hole"></div>
+    </div>
+
+    <div class="header-green">
+      <div>
+        <div class="header-month-id" id="h-bulan-id">JANUARI</div>
+        <div class="header-month-en" id="h-bulan-en">JANUARY</div>
+      </div>
+      <div class="header-year">2026</div>
+      <div class="header-chinese">
+        <div class="header-chinese-month" id="h-chn-month">十二月</div>
+        <div class="zodiac-row" style="font-size:9px; opacity:0.8; margin-top:2px;">🐴 KUDA API</div>
+      </div>
+    </div>
+
+    <div class="date-block">
+      <span class="date-number" id="h-tanggal">1</span>
+    </div>
+
+    <div class="day-bar">
+      <div class="day-name-id" id="h-hari-id">KAMIS</div>
+      <div class="day-row-sub">
+        <span id="h-minggu-ke">MINGGU KE-1</span>
+        <span class="dot">◆</span>
+        <span id="h-hari-chn">星期四</span>
+        <span class="dot">◆</span>
+        <span id="h-hari-en">THURSDAY</span>
+        <span class="dot">◆</span>
+        <span id="h-week-en">WEEK-1</span>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="sub-col">
+        <div class="sub-col-title">JAWA</div>
+        <div class="sub-col-subtitle" id="s-jawa-label">JUMADILAKIR 1957</div>
+        <div class="sub-date" id="s-jawa-tgl">15</div>
+        <div class="sub-pasaran" id="s-pasaran">WAGE</div>
+      </div>
+      <div class="sub-col">
+        <div class="sub-col-title">IMLEK-2577</div>
+        <div class="sub-col-subtitle" id="s-imlek-label">CAP JI GWEE</div>
+        <div class="sub-date" id="s-imlek-tgl">3</div>
+        <div class="sub-imlek-note" id="s-imlek-note">Bing Wu Nian Shio Kuda</div>
+        <div id="special-imlek" style="min-height:14px"></div>
+      </div>
+      <div class="sub-col">
+        <div class="sub-col-title">ARAB</div>
+        <div class="sub-col-subtitle" id="s-arab-label">JUMADILAKIR 1447 H.</div>
+        <div class="sub-date" id="s-hijri-tgl">3</div>
+        <div class="sub-arab-text" id="s-arab-text">الجمعة</div>
+      </div>
+    </div>
+
+    <div class="mini-cal-row" id="mini-cal-row"></div>
+    <div class="page-tear-edge"></div>
+  </div>
+</div>
+
+<script>
+const bulanID = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
+const bulanEN = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const hariID = ['MINGGU','SENIN','SELASA','RABU','KAMIS','JUMAT','SABTU'];
+const hariEN = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+const hariCHN = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+const arabDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const pasaran = ['LEGI','PAHING','PON','WAGE','KLIWON'];
+
+const hijriMonths = ['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','JUMADILAKIR','Rajab','Syaban','Ramadan','Syawal','Zulkaidah','Zulhijah'];
+const jawaMonths = ['Sura','Sapar','Mulud','Bakda Mulud','Jumadil Awal','JUMADILAKIR','Rejeb','Ruwah','Poso','Sawal','Dulkangidah','Besar'];
+const chineseMonths = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+
+function getWeekNumber(d) {
+  const start = new Date(d.getFullYear(), 0, 1);
+  const diff = d - start;
+  const oneWeek = 604800000;
+  return Math.ceil((diff / oneWeek) + start.getDay() / 7);
+}
+
+function gregorianToHijri(year, month, day) {
+  const JD = Math.floor((1461*(year+4800+Math.floor((month-14)/12)))/4)+Math.floor((367*(month-2-12*Math.floor((month-14)/12)))/12)-Math.floor((3*Math.floor((year+4900+Math.floor((month-14)/12))/100))/4)+day-32075;
+  let l=JD-1948440+10632;
+  const n=Math.floor((l-1)/10631);
+  l=l-10631*n+354;
+  const J=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);
+  l=l-Math.floor((30-J)/15)*Math.floor((17719*J)/50)-Math.floor(J/16)*Math.floor((15238*J)/43)+29;
+  const month_h=Math.floor((24*l)/709);
+  const day_h=l-Math.floor((709*month_h)/24);
+  const year_h=30*n+J-30;
+  return { y: year_h, m: month_h, d: day_h };
+}
+
+function gregorianToJawa(year, month, day) {
+  const h = gregorianToHijri(year, month, day);
+  return { y: h.y + 512, m: h.m, d: h.d };
+}
+
+function getChineseDate(year, month, day) {
+  const lunarMonths = {
+    2026: [
+      {greg: new Date(2025,12-1,22), cn: 1, yr: 2025},
+      {greg: new Date(2026,1-1,29),  cn: 12, yr: 2025},
+      {greg: new Date(2026,2-1,28),  cn: 1, yr: 2026},
+      {greg: new Date(2026,3-1,29),  cn: 2, yr: 2026},
+      {greg: new Date(2026,4-1,28),  cn: 3, yr: 2026},
+      {greg: new Date(2026,5-1,27),  cn: 4, yr: 2026},
+      {greg: new Date(2026,6-1,25),  cn: 5, yr: 2026},
+      {greg: new Date(2026,7-1,25),  cn: 6, yr: 2026},
+      {greg: new Date(2026,8-1,23),  cn: 7, yr: 2026},
+      {greg: new Date(2026,9-1,21),  cn: 8, yr: 2026},
+      {greg: new Date(2026,10-1,21), cn: 9, yr: 2026},
+      {greg: new Date(2026,11-1,19), cn: 10, yr: 2026},
+      {greg: new Date(2026,12-1,19), cn: 11, yr: 2026},
+    ]
+  };
+  const d = new Date(year, month-1, day);
+  const months = lunarMonths[year] || lunarMonths[2026];
+  let idx = 0;
+  for (let i = 0; i < months.length; i++) {
+    if (d >= months[i].greg) idx = i; else break;
+  }
+  const diff = Math.floor((d - months[idx].greg) / 86400000) + 1;
+  return { m: months[idx].cn, d: diff };
+}
+
+function getPasaran(year, month, day) {
+  const epoch = new Date(2000, 0, 1);
+  const d = new Date(year, month-1, day);
+  const diff = Math.floor((d - epoch) / 86400000);
+  const base = 3;
+  return pasaran[((diff + base) % 5 + 5) % 5];
+}
+
+const specialDates = {
+  '2026-1-1':  { label: 'Tahun Baru', type: 'red' },
+  '2026-2-17': { label: 'Imlek 2577 (Tahun Kuda)', type: 'red' },
+  '2026-3-20': { label: 'Nyepi', type: 'red' },
+  '2026-4-3':  { label: 'Wafat Isa Almasih', type: 'red' },
+  '2026-4-6':  { label: 'Idul Fitri (perkiraan)', type: 'red' },
+  '2026-5-14': { label: 'Kenaikan Isa', type: 'red' },
+  '2026-6-13': { label: 'Idul Adha', type: 'red' },
+  '2026-8-17': { label: 'HUT RI ke-81', type: 'red' },
+  '2026-12-25':{ label: 'Natal', type: 'red' },
+};
+
+let currentDate = new Date(2026, 0, 1);
+
+function renderCalendar() {
+  const y = currentDate.getFullYear();
+  const m = currentDate.getMonth() + 1;
+  const d = currentDate.getDate();
+  const dow = currentDate.getDay();
+
+  document.getElementById('h-bulan-id').textContent = bulanID[m-1];
+  document.getElementById('h-bulan-en').textContent = bulanEN[m-1];
+  document.getElementById('h-tanggal').textContent = d;
+  document.getElementById('h-hari-id').textContent = hariID[dow];
+  document.getElementById('h-hari-en').textContent = hariEN[dow];
+  document.getElementById('h-hari-chn').textContent = hariCHN[dow];
+  document.getElementById('s-arab-text').textContent = arabDays[dow];
+
+  const wk = getWeekNumber(currentDate);
+  document.getElementById('h-minggu-ke').textContent = 'MINGGU KE-' + wk;
+  document.getElementById('h-week-en').textContent = 'WEEK-' + wk;
+  document.getElementById('nav-label').textContent = bulanID[m-1] + ' ' + y;
+
+  const jawa = gregorianToJawa(y, m, d);
+  const jawaMonthName = jawaMonths[(jawa.m - 1 + 12) % 12];
+  document.getElementById('s-jawa-label').textContent = jawaMonthName.toUpperCase() + ' ' + jawa.y;
+  document.getElementById('s-jawa-tgl').textContent = jawa.d;
+  document.getElementById('s-pasaran').textContent = getPasaran(y, m, d);
+
+  const cn = getChineseDate(y, m, d);
+  const cnMonthNames = ['Cap It Gwee','Cap Ji Gwee','Cap Sam Gwee','Cit Gwee','Pa Gwee','Kau Gwee','Zheng Yue','Jie Gwee','Sam Gwee','Si Gwee','Go Gwee','Lak Gwee'];
+  const cnMonthLabels = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+  document.getElementById('h-chn-month').textContent = cnMonthLabels[(cn.m - 1 + 12) % 12];
+  document.getElementById('s-imlek-label').textContent = ['CAP IT GWEE','CAP JI GWEE','CAP SAM GWEE','CIT GWEE','PA GWEE','KAU GWEE','ZHENG YUE','JIE GWEE','SAM GWEE','SI GWEE','GO GWEE','LAK GWEE'][(cn.m-1+12)%12];
+  document.getElementById('s-imlek-tgl').textContent = cn.d;
+  document.getElementById('s-imlek-note').textContent = 'Bing Wu Nian Shio Kuda';
+
+  const hijri = gregorianToHijri(y, m, d);
+  document.getElementById('s-arab-label').textContent = hijriMonths[hijri.m-1].toUpperCase() + ' ' + hijri.y + ' H.';
+  document.getElementById('s-hijri-tgl').textContent = hijri.d;
+
+  const key = y + '-' + m + '-' + d;
+  const special = specialDates[key];
+  const badge = document.getElementById('special-imlek');
+  if (special) {
+    badge.innerHTML = '<span class="special-badge badge-red">' + special.label + '</span>';
+  } else {
+    badge.innerHTML = '';
+  }
+
+  renderMiniCal(y, m, d);
+}
+
+function renderMiniCal(year, month, day) {
+  const row = document.getElementById('mini-cal-row');
+  row.innerHTML = '';
+  const months = [month - 1, month, month + 1];
+  months.forEach(mo => {
+    let y2 = year, m2 = mo;
+    if (m2 < 1) { m2 = 12; y2--; }
+    if (m2 > 12) { m2 = 1; y2++; }
+
+    const firstDay = new Date(y2, m2-1, 1).getDay();
+    const daysInMonth = new Date(y2, m2, 0).getDate();
+
+    const mini = document.createElement('div');
+    mini.className = 'mini-cal';
+
+    const labels = ['M','S','S','R','K','J','S'];
+    let html = '<div class="mini-cal-header">' + labels.map(l => '<span>' + l + '</span>').join('') + '</div>';
+    html += '<div class="mini-cal-days">';
+    const startDow = (firstDay + 6) % 7;
+    for (let i = 0; i < startDow; i++) html += '<div class="mini-day empty">0</div>';
+    for (let dd = 1; dd <= daysInMonth; dd++) {
+      const dow2 = (startDow + dd - 1) % 7;
+      const isToday = (y2 === year && m2 === month && dd === day);
+      const isSun = dow2 === 6;
+      let cls = 'mini-day';
+      if (isToday) cls += ' today';
+      else if (isSun) cls += ' sunday';
+      html += '<div class="' + cls + '">' + dd + '</div>';
+    }
+    html += '</div>';
+    mini.innerHTML = html;
+    row.appendChild(mini);
+  });
+}
+
+function prevDay() {
+  currentDate.setDate(currentDate.getDate() - 1);
+  if (currentDate.getFullYear() < 2026) currentDate = new Date(2026, 0, 1);
+  renderCalendar();
+}
+
+function nextDay() {
+  currentDate.setDate(currentDate.getDate() + 1);
+  if (currentDate.getFullYear() > 2026) currentDate = new Date(2026, 11, 31);
+  renderCalendar();
+}
+
+renderCalendar();
+</script>
